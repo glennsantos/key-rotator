@@ -13,7 +13,23 @@ pip install gemini-key-rotator[genai]
 
 ## Quick Start
 
-Set up your API keys in `.env`:
+### Get Your API Keys
+
+1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Create multiple Google Cloud projects (rate limits are per project, not per key)
+3. For each project, click "Create API Key" and select that project
+4. Repeat for each project to get multiple keys with independent rate limits
+5. Each project has its own rate limit, so multiple projects = more requests
+
+### Set Up Your Keys
+
+Copy `.env.example` to `.env` and add your keys:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env`:
 
 ```env
 GEMINI_API_KEY_1=your-first-key
@@ -21,7 +37,7 @@ GEMINI_API_KEY_2=your-second-key
 GEMINI_API_KEY_3=your-third-key
 ```
 
-Use the manager:
+### Use the Manager
 
 ```python
 from gemini_key_rotator import GeminiKeyManager
